@@ -1,6 +1,6 @@
 ---
 title: "Shared Memory Transport"
-published: 2026-08-31
+published: 2026-08-30
 description: "Fast DDS 的分层结构中，传输层是两个进程之间通信的桥梁。Fast DDS 默认支持多种传输方式："
 image: ""
 tags: ["DDS", "FastDDS", "共享内存", "SHM", "ROS2", "通信"]

@@ -1,6 +1,6 @@
 ---
 title: "Zero-Copy Communication"
-published: 2026-08-31
+published: 2026-08-30
 description: "Fast DDS 提供了多种本地高性能传输机制，很多人会将它们混为一谈。本文的核心目标是厘清三个概念的区别与联系，并详细说明如何实现真正的端到端零拷贝。"
 image: ""
 tags: ["DDS", "FastDDS", "零拷贝", "ROS2", "通信"]
