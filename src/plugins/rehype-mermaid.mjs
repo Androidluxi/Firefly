@@ -40,6 +40,20 @@ function removeSvgMaxWidth(svg) {
 	return svg.replace(/(<svg[^>]*style="[^"]*?)max-width:\s*[^;]+;?/, "$1");
 }
 
+/**
+ * 修正 foreignObject 内标签的垂直居中：
+ * Mermaid 生成的标签容器是 display: table-cell，空间不足时文字会向下溢出节点框。
+ * 改为 flex 居中并重置段落排版，避免受页面 .prose 样式影响。
+ */
+function normalizeLabelLayout(svg) {
+	return svg
+		.replace(
+			/style="display: table-cell;([^"]*)"/g,
+			'style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;$1"',
+		)
+		.replace(/<p>/g, '<p style="margin: 0; padding: 0; line-height: 1.5;">');
+}
+
 function buildMermaidSvgs(mermaidCode, themeConfig, diagramIndex) {
 	const lightSvg = renderSvg(mermaidCode, {
 		host_theme: { preset: themeConfig.lightTheme },
@@ -60,8 +74,8 @@ function buildMermaidSvgs(mermaidCode, themeConfig, diagramIndex) {
 	assertSafeSvgForDom(darkSvg);
 
 	return {
-		lightSvg: removeSvgMaxWidth(lightSvg),
-		darkSvg: removeSvgMaxWidth(darkSvg),
+		lightSvg: normalizeLabelLayout(removeSvgMaxWidth(lightSvg)),
+		darkSvg: normalizeLabelLayout(removeSvgMaxWidth(darkSvg)),
 	};
 }
 
